@@ -2,6 +2,7 @@
 import Link from "next/link";
 import {useEffect,useState} from "react";
 import {supabase,TravelPackage} from "@/lib/supabase";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Home(){
  const [items,setItems]=useState<TravelPackage[]>([]);
@@ -10,7 +11,7 @@ export default function Home(){
  return <>
   <div className="topbar"><div className="container">Haji & Umrah · Duren Sawit, Jakarta Timur</div></div>
   <header className="container nav">
-   <Link href="/" className="brand"><span className="brandmark">A</span> ARMINA REKA</Link>
+   <Link href="/" className="brand"><BrandLogo className="brand-logo"/></Link>
    <nav className="navlinks">
     <a href="#home">Home</a>
     <a href="#tentang">Tentang Perusahaan</a>
