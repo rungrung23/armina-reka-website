@@ -40,9 +40,14 @@ export default function Home(){
    </article>)}</div>:<div className="empty">Paket perjalanan terbaru akan segera ditampilkan. Hubungi tim kami untuk informasi.</div>}
   </div></section>
   <section className="section soft" id="artikel"><div className="container">
-   <div className="eyebrow">Wawasan & Informasi</div><h2>Artikel</h2>
-   <p className="muted">Temukan informasi, panduan persiapan, dan wawasan seputar perjalanan ibadah Umroh dan Haji.</p>
-   <div className="empty">Artikel terbaru akan segera hadir.</div>
+   <div className="eyebrow">Wawasan & Informasi</div><h2>Artikel & Panduan Umroh</h2>
+   <p className="muted">Informasi untuk membantu Anda mempersiapkan perjalanan ibadah dengan lebih baik.</p>
+   <div className="article-grid">
+    <article className="article-card"><Link href="/artikel/persiapan-umroh-dokumen-dan-perlengkapan"><img src="https://images.unsplash.com/photo-1693590614566-1d3ea9ef32f7?auto=format&fit=crop&w=1200&q=80" alt="Suasana Masjidil Haram di Makkah"/><div className="article-body"><span className="article-category">Persiapan Umroh</span><h3>Persiapan Umroh: Dokumen dan Perlengkapan yang Perlu Diperhatikan</h3><p className="muted">Kenali dokumen perjalanan dan perlengkapan dasar agar persiapan menuju Tanah Suci lebih tertata.</p><span className="article-read">Baca artikel →</span></div></Link></article>
+    <article className="article-card"><Link href="/artikel/mengenal-fasilitas-dan-layanan-umroh"><img src="https://images.unsplash.com/photo-1605976528013-638e49b6599f?auto=format&fit=crop&w=1200&q=80" alt="Masjid Nabawi di Madinah"/><div className="article-body"><span className="article-category">Layanan</span><h3>Mengenal Fasilitas dan Layanan dalam Perjalanan Umroh</h3><p className="muted">Kenali layanan akomodasi, konsumsi, transportasi dan bimbingan perjalanan.</p><span className="article-read">Baca artikel →</span></div></Link></article>
+    <article className="article-card"><Link href="/artikel/tahapan-pendaftaran-umroh"><img src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1200&q=80" alt="Jamaah di Masjidil Haram"/><div className="article-body"><span className="article-category">Pendaftaran</span><h3>5 Tahapan Pendaftaran Umroh hingga Waktu Keberangkatan</h3><p className="muted">Pahami alur pendaftaran sampai persiapan keberangkatan.</p><span className="article-read">Baca artikel →</span></div></Link></article>
+   </div>
+   <div className="article-more"><Link className="btn outline" href="/artikel">Lihat Semua Artikel</Link></div>
   </div></section>
   <section className="section" id="kontak"><div className="container">
    <div className="eyebrow">Hubungi Kami</div><h2>Siapkan perjalanan ibadah Anda.</h2>
