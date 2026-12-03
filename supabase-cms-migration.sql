@@ -12,6 +12,17 @@ create table if not exists public.articles (
  created_at timestamptz not null default now(),
  updated_at timestamptz not null default now()
 );
+-- Repair articles table when it was created by an older schema.
+-- CREATE TABLE IF NOT EXISTS does not add columns to an existing table.
+alter table public.articles
+  add column if not exists category text not null default 'Panduan Umroh',
+  add column if not exists excerpt text not null default '',
+  add column if not exists content text not null default '',
+  add column if not exists image_url text,
+  add column if not exists published boolean not null default false,
+  add column if not exists created_at timestamptz not null default now(),
+  add column if not exists updated_at timestamptz not null default now();
+
 create table if not exists public.site_settings (
  id integer primary key default 1 check (id=1),
  company_name text not null default 'Armina Reka',
