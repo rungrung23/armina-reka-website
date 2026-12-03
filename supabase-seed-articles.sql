@@ -1,3 +1,14 @@
+-- Repair articles table when it was created by an older schema.
+-- CREATE TABLE IF NOT EXISTS does not add columns to an existing table.
+alter table public.articles
+  add column if not exists category text not null default 'Panduan Umroh',
+  add column if not exists excerpt text not null default '',
+  add column if not exists content text not null default '',
+  add column if not exists image_url text,
+  add column if not exists published boolean not null default false,
+  add column if not exists created_at timestamptz not null default now(),
+  add column if not exists updated_at timestamptz not null default now();
+
 -- Seed tiga artikel awal Armina Reka ke Supabase.
 -- Aman dijalankan berulang kali: slug yang sudah ada tidak akan diduplikasi.
 insert into public.articles
