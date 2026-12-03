@@ -28,7 +28,7 @@ export default function Home(){
   </div></section>
   <section className="section soft" id="tentang"><div className="container about-preview">
    <div className="eyebrow">Tentang Perusahaan</div><h2>Lebih dari 36 tahun mendampingi perjalanan menuju Baitullah.</h2>
-   <p className="muted">Arminareka Perdana merupakan Penyelenggara Perjalanan Ibadah Umrah (PPIU) dan Penyelenggara Ibadah Haji Khusus (PIHK). Berbekal pengalaman sejak 1990, perusahaan menghadirkan pendampingan ibadah dengan layanan profesional, amanah, dan terpercaya.</p>
+   <p className="muted">{siteSettings?.about_short||"Arminareka Perdana merupakan Penyelenggara Perjalanan Ibadah Umrah (PPIU) dan Penyelenggara Ibadah Haji Khusus (PIHK). Berbekal pengalaman sejak 1990, perusahaan menghadirkan pendampingan ibadah dengan layanan profesional, amanah, dan terpercaya."}</p>
    <div className="about-highlights"><div><strong>36+ tahun</strong><span>pengalaman sejak 1990</span></div><div><strong>127.000+</strong><span>jamaah telah memilih Arminareka</span></div><div><strong>PPIU & PIHK</strong><span>izin yang dicantumkan dalam profil perusahaan</span></div></div>
    <Link className="btn outline" href="/tentang">Selengkapnya tentang perusahaan</Link>
   </div></section>
@@ -43,18 +43,20 @@ export default function Home(){
    <div className="eyebrow">Wawasan & Informasi</div><h2>Artikel & Panduan Umroh</h2>
    <p className="muted">Informasi untuk membantu Anda mempersiapkan perjalanan ibadah dengan lebih baik.</p>
    <div className="article-grid">
-    <article className="article-card"><Link href="/artikel/persiapan-umroh-dokumen-dan-perlengkapan"><img src="https://images.unsplash.com/photo-1693590614566-1d3ea9ef32f7?auto=format&fit=crop&w=1200&q=80" alt="Suasana Masjidil Haram di Makkah"/><div className="article-body"><span className="article-category">Persiapan Umroh</span><h3>Persiapan Umroh: Dokumen dan Perlengkapan yang Perlu Diperhatikan</h3><p className="muted">Kenali dokumen perjalanan dan perlengkapan dasar agar persiapan menuju Tanah Suci lebih tertata.</p><span className="article-read">Baca artikel →</span></div></Link></article>
-    <article className="article-card"><Link href="/artikel/mengenal-fasilitas-dan-layanan-umroh"><img src="https://images.unsplash.com/photo-1605976528013-638e49b6599f?auto=format&fit=crop&w=1200&q=80" alt="Masjid Nabawi di Madinah"/><div className="article-body"><span className="article-category">Layanan</span><h3>Mengenal Fasilitas dan Layanan dalam Perjalanan Umroh</h3><p className="muted">Kenali layanan akomodasi, konsumsi, transportasi dan bimbingan perjalanan.</p><span className="article-read">Baca artikel →</span></div></Link></article>
-    <article className="article-card"><Link href="/artikel/tahapan-pendaftaran-umroh"><img src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1200&q=80" alt="Jamaah di Masjidil Haram"/><div className="article-body"><span className="article-category">Pendaftaran</span><h3>5 Tahapan Pendaftaran Umroh hingga Waktu Keberangkatan</h3><p className="muted">Pahami alur pendaftaran sampai persiapan keberangkatan.</p><span className="article-read">Baca artikel →</span></div></Link></article>
+    {(cmsArticles.length?cmsArticles.slice(0,3):[
+      {slug:"persiapan-umroh-dokumen-dan-perlengkapan",category:"Persiapan Umroh",title:"Persiapan Umroh: Dokumen dan Perlengkapan yang Perlu Diperhatikan",excerpt:"Kenali dokumen perjalanan dan perlengkapan dasar agar persiapan menuju Tanah Suci lebih tertata.",image_url:"https://images.unsplash.com/photo-1693590614566-1d3ea9ef32f7?auto=format&fit=crop&w=1200&q=80"},
+      {slug:"mengenal-fasilitas-dan-layanan-umroh",category:"Layanan",title:"Mengenal Fasilitas dan Layanan dalam Perjalanan Umroh",excerpt:"Kenali layanan akomodasi, konsumsi, transportasi dan bimbingan perjalanan.",image_url:"https://images.unsplash.com/photo-1605976528013-638e49b6599f?auto=format&fit=crop&w=1200&q=80"},
+      {slug:"tahapan-pendaftaran-umroh",category:"Pendaftaran",title:"5 Tahapan Pendaftaran Umroh hingga Waktu Keberangkatan",excerpt:"Pahami alur pendaftaran sampai persiapan keberangkatan.",image_url:"https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1200&q=80"}
+    ]).map((a:any)=><article className="article-card" key={a.slug}><Link href={"/artikel/"+a.slug}>{a.image_url&&<img src={a.image_url} alt={a.title}/>}<div className="article-body"><span className="article-category">{a.category}</span><h3>{a.title}</h3><p className="muted">{a.excerpt}</p><span className="article-read">Baca artikel →</span></div></Link></article>)}
    </div>
    <div className="article-more"><Link className="btn outline" href="/artikel">Lihat Semua Artikel</Link></div>
   </div></section>
   <section className="section" id="kontak"><div className="container">
    <div className="eyebrow">Hubungi Kami</div><h2>Siapkan perjalanan ibadah Anda.</h2>
-   <p className="muted">Kunjungi kantor Armina Reka Duren Sawit untuk informasi paket, jadwal keberangkatan, dan konsultasi perjalanan.</p>
-   <p className="muted"><b>Alamat kantor:</b> Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur.</p>
+   <p className="muted">{siteSettings?.company_name||"Armina Reka"} siap membantu informasi paket, jadwal keberangkatan, dan konsultasi perjalanan.</p>
+   <p className="muted"><b>Alamat kantor:</b> {siteSettings?.address||"Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur"}.</p>
   </div></section>
-  <a className="whatsapp-float" href="https://wa.me/62821051970?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji" target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Umroh dan Haji melalui WhatsApp">
+  <a className="whatsapp-float" href="https://wa.me/${(siteSettings?.whatsapp||"08211051970").replace(/\\D/g,"")}?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji" target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Umroh dan Haji melalui WhatsApp">
    <span className="whatsapp-icon" aria-hidden="true">✆</span>
    <span><b>Konsultasi WA</b><small>Chat kami di sini</small></span>
   </a>
