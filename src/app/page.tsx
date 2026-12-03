@@ -56,7 +56,7 @@ export default function Home(){
    <p className="muted">{siteSettings?.company_name||"Armina Reka"} siap membantu informasi paket, jadwal keberangkatan, dan konsultasi perjalanan.</p>
    <p className="muted"><b>Alamat kantor:</b> {siteSettings?.address||"Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur"}.</p>
   </div></section>
-  <a className="whatsapp-float" href="https://wa.me/${(siteSettings?.whatsapp||"08211051970").replace(/\\D/g,"")}?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji" target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Umroh dan Haji melalui WhatsApp">
+  <a className="whatsapp-float" href={"https://wa.me/"+(siteSettings?.whatsapp||"08211051970").replace(/\\D/g,"")+"?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji"} target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Umroh dan Haji melalui WhatsApp">
    <span className="whatsapp-icon" aria-hidden="true">✆</span>
    <span><b>Konsultasi WA</b><small>Chat kami di sini</small></span>
   </a>
@@ -72,7 +72,7 @@ export default function Home(){
    </div>
   </div>
   <div className="footer-col"><h3>Jelajahi</h3><Link href="/">Home</Link><Link href="/tentang">Tentang Perusahaan</Link><Link href="/#paket">Paket Umroh & Haji</Link><Link href="/artikel">Artikel</Link><Link href="/#kontak">Kontak</Link></div>
-  <div className="footer-col"><h3>Hubungi Kami</h3><p><b>Alamat kantor</b><br/>Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur</p><a href="https://wa.me/62821051970?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji" target="_blank" rel="noopener noreferrer">WhatsApp: 0821-1051-970</a><span className="footer-note">Konsultasi informasi paket dan jadwal perjalanan.</span></div>
+  <div className="footer-col"><h3>Hubungi Kami</h3><p><b>Alamat kantor</b><br/>{siteSettings?.address||"Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur"}</p><a href={"https://wa.me/"+(siteSettings?.whatsapp||"08211051970").replace(/\\D/g,"")} target="_blank" rel="noopener noreferrer">WhatsApp: {siteSettings?.whatsapp||"0821-1051-970"}</a><span className="footer-note">Konsultasi informasi paket dan jadwal perjalanan.</span></div>
  </div>
  <div className="container footer-bottom"><span>© {new Date().getFullYear()} Armina Reka. Hak cipta dilindungi.</span><span>Duren Sawit · Jakarta Timur</span></div>
 </footer>
