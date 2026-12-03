@@ -1,26 +1,19 @@
+"use client";
 import Link from "next/link";
+import {useEffect,useState} from "react";
 import BrandLogo from "@/components/BrandLogo";
-import {articles} from "@/lib/articles";
+import {supabase} from "@/lib/supabase";
+type Row={id:string;slug:string;category:string;title:string;excerpt:string;image_url:string|null;published:boolean};
+const fallback:Row[]=[
+{id:"1",slug:"persiapan-umroh-dokumen-dan-perlengkapan",category:"Persiapan Umroh",title:"Persiapan Umroh: Dokumen dan Perlengkapan yang Perlu Diperhatikan",excerpt:"Kenali dokumen perjalanan dan perlengkapan dasar agar persiapan menuju Tanah Suci lebih tertata.",image_url:"https://images.unsplash.com/photo-1693590614566-1d3ea9ef32f7?auto=format&fit=crop&w=1200&q=80",published:true},
+{id:"2",slug:"mengenal-fasilitas-dan-layanan-umroh",category:"Layanan",title:"Mengenal Fasilitas dan Layanan dalam Perjalanan Umroh",excerpt:"Mulai dari akomodasi, konsumsi, transportasi hingga bimbingan manasik.",image_url:"https://images.unsplash.com/photo-1605976528013-638e49b6599f?auto=format&fit=crop&w=1200&q=80",published:true},
+{id:"3",slug:"tahapan-pendaftaran-umroh",category:"Pendaftaran",title:"5 Tahapan Pendaftaran Umroh hingga Waktu Keberangkatan",excerpt:"Pahami alur pendaftaran, booking seat, pemberkasan dokumen, pelunasan, dan briefing.",image_url:"https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1200&q=80",published:true}
+];
 export const metadata={title:"Artikel & Panduan Umroh dan Haji | Armina Reka",description:"Kumpulan artikel dan panduan perjalanan Umroh dan Haji dari Armina Reka."};
-export default function ArtikelPage(){return <>
+export default function ArtikelPage(){const [rows,setRows]=useState<Row[]>(fallback);useEffect(()=>{async function load(){if(!supabase)return;const {data,error}=await supabase.from("articles").select("id,slug,category,title,excerpt,image_url,published").eq("published",true).order("created_at",{ascending:false});if(!error&&data?.length)setRows(data as Row[])}void load()},[]);return <>
 <div className="topbar"><div className="container">Haji & Umrah · Duren Sawit, Jakarta Timur</div></div>
 <header className="container nav"><Link href="/" className="brand"><BrandLogo className="brand-logo"/></Link><nav className="navlinks"><Link href="/">Home</Link><Link href="/tentang">Tentang Perusahaan</Link><Link href="/#paket">Paket Umroh & Haji</Link><Link href="/#kontak">Kontak</Link></nav></header>
 <section className="about-hero"><div className="container"><div className="eyebrow">Wawasan & Informasi</div><h1>Artikel & Panduan Umroh dan Haji</h1><p>Informasi untuk menemani persiapan perjalanan ibadah Anda.</p></div></section>
-<section className="section"><div className="container"><div className="article-grid">{articles.map(a=><article className="article-card" key={a.slug}><Link href={"/artikel/"+a.slug}><img src={a.image} alt={a.alt}/><div className="article-body"><span className="article-category">{a.category}</span><h3>{a.title}</h3><p className="muted">{a.excerpt}</p><span className="article-read">Baca artikel →</span></div></Link></article>)}</div></div></section>
+<section className="section"><div className="container"><div className="article-grid">{rows.map(a=><article className="article-card" key={a.id}><Link href={"/artikel/"+a.slug}>{a.image_url&&<img src={a.image_url} alt={a.title}/>}<div className="article-body"><span className="article-category">{a.category}</span><h3>{a.title}</h3><p className="muted">{a.excerpt}</p><span className="article-read">Baca artikel →</span></div></Link></article>)}</div></div></section>
 <a className="whatsapp-float" href="https://wa.me/62821051970?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji" target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Umroh dan Haji melalui WhatsApp"><span className="whatsapp-icon" aria-hidden="true">✆</span><span><b>Konsultasi WA</b><small>Chat kami di sini</small></span></a>
-<footer className="site-footer">
- <div className="container footer-grid">
-  <div className="footer-brand">
-   <Link href="/" className="footer-logo"><BrandLogo className="footer-logo-img"/></Link>
-   <p>Sahabat perjalanan ibadah Anda. Informasi dan konsultasi perjalanan Umroh & Haji bersama Armina Reka Duren Sawit.</p>
-   <div className="footer-social" aria-label="Media sosial">
-    <span className="social-icon" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V10H7.7v3h2.7v8h3.1Z"/></svg></span>
-    <span className="social-icon" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.8" cy="6.7" r="1.2"/></svg></span>
-    <span className="social-icon" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.2 2 1.4 3.5 3.5 4v3.1a9 9 0 0 1-3.5-1.2v6.2a6 6 0 1 1-6-6c.5 0 1 .1 1.5.2v3.2a3 3 0 1 0 1.5 2.6V3Z"/></svg></span>
-   </div>
-  </div>
-  <div className="footer-col"><h3>Jelajahi</h3><Link href="/">Home</Link><Link href="/tentang">Tentang Perusahaan</Link><Link href="/#paket">Paket Umroh & Haji</Link><Link href="/artikel">Artikel</Link><Link href="/#kontak">Kontak</Link></div>
-  <div className="footer-col"><h3>Hubungi Kami</h3><p><b>Alamat kantor</b><br/>Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur</p><a href="https://wa.me/62821051970?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji" target="_blank" rel="noopener noreferrer">WhatsApp: 0821-1051-970</a><span className="footer-note">Konsultasi informasi paket dan jadwal perjalanan.</span></div>
- </div>
- <div className="container footer-bottom"><span>© {new Date().getFullYear()} Armina Reka. Hak cipta dilindungi.</span><span>Duren Sawit · Jakarta Timur</span></div>
-</footer></>}
+<footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><Link href="/" className="footer-logo"><BrandLogo className="footer-logo-img"/></Link><p>Sahabat perjalanan ibadah Anda. Informasi dan konsultasi perjalanan Umroh & Haji bersama Armina Reka Duren Sawit.</p></div><div className="footer-col"><h3>Jelajahi</h3><Link href="/">Home</Link><Link href="/tentang">Tentang Perusahaan</Link><Link href="/#paket">Paket Umroh & Haji</Link><Link href="/artikel">Artikel</Link><Link href="/#kontak">Kontak</Link></div><div className="footer-col"><h3>Hubungi Kami</h3><p>Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur</p><a href="https://wa.me/62821051970">WhatsApp: 0821-1051-970</a></div></div><div className="container footer-bottom">© {new Date().getFullYear()} Armina Reka · Duren Sawit, Jakarta Timur</div></footer></>}
