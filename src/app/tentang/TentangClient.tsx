@@ -2,6 +2,7 @@
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
 import SiteNavigation from "@/components/SiteNavigation";
+import {normalizeWhatsappNumber} from "@/lib/whatsapp";
 import {useEffect,useState} from "react";
 import {supabase} from "@/lib/supabase";
 
@@ -64,7 +65,7 @@ export default function TentangClient(){
   </div></section>
   <section className="section soft"><div className="container about-cta">
    <h2>Ingin mengetahui program Umroh dan Haji?</h2><p className="muted">Hubungi tim Armina Reka Duren Sawit untuk konsultasi informasi paket dan persiapan perjalanan.</p>
-   <a className="btn gold" href={"https://wa.me/"+(settings?.whatsapp||"08211051970").replace(/\D/g,"")+"?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji"} target="_blank" rel="noopener noreferrer">Konsultasi melalui WhatsApp</a>
+   <a className="btn gold" href={"https://wa.me/"+normalizeWhatsappNumber(settings?.whatsapp)+"?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji"} target="_blank" rel="noopener noreferrer">Konsultasi melalui WhatsApp</a>
    <p className="muted">Kantor: {settings?.address||"Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur"}.</p>
    <Link href="/" className="btn outline">Kembali ke Beranda</Link>
   </div></section>
