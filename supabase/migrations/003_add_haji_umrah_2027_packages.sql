@@ -1,4 +1,4 @@
--- Armina Reka: add three 2027 Haji & Umrah packages
+-- Arminareka: add three 2027 Haji & Umrah packages
 -- Run once in Supabase SQL Editor.
 -- Safely upgrade an existing packages table without deleting existing records.
 alter table public.packages
@@ -26,7 +26,7 @@ values
  'Quad / sekamar 4 orang: USD 17.000. Triple / sekamar 3 orang: USD 18.000. Double / sekamar 2 orang: USD 18.750. Double Plus / sekamar 2 orang: USD 20.250.',
  'Quad, Triple, dan Double Plus: Hotel Makkah, Madinah & Mina. Double: Hotel Makkah & Madinah.',
  'Jadwal dan rincian perjalanan mengikuti ketentuan penyelenggaraan Haji 2027.',
- 'Hubungi kantor Armina Reka untuk persyaratan, jadwal resmi, dan ketersediaan paket.',
+ 'Hubungi kantor Arminareka untuk persyaratan, jadwal resmi, dan ketersediaan paket.',
  null,true
 ),
 (
