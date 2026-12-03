@@ -9,7 +9,7 @@ alter table public.articles
   add column if not exists created_at timestamptz not null default now(),
   add column if not exists updated_at timestamptz not null default now();
 
--- Seed tiga artikel awal Armina Reka ke Supabase.
+-- Seed tiga artikel awal Arminareka ke Supabase.
 -- Aman dijalankan berulang kali: slug yang sudah ada tidak akan diduplikasi.
 insert into public.articles
   (title, slug, category, excerpt, content, image_url, published)
@@ -26,7 +26,7 @@ Perhatikan perlengkapan pribadi
 Materi perusahaan juga memperlihatkan perlengkapan Umroh untuk jamaah laki-laki dan perempuan, seperti koper, tas kabin, pakaian ibadah, sajadah, buku doa, dan tas selempang.
 
 Ikuti arahan tim perjalanan
-Persyaratan dapat berbeda sesuai program dan ketentuan yang berlaku. Pastikan daftar dokumen, vaksinasi, dan perlengkapan yang diperlukan dikonfirmasi kepada tim Armina Reka sebelum keberangkatan.',
+Persyaratan dapat berbeda sesuai program dan ketentuan yang berlaku. Pastikan daftar dokumen, vaksinasi, dan perlengkapan yang diperlukan dikonfirmasi kepada tim Arminareka sebelum keberangkatan.',
   'https://images.unsplash.com/photo-1693590614566-1d3ea9ef32f7?auto=format&fit=crop&w=1200&q=80',
   true
 ),
