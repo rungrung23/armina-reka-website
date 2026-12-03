@@ -49,8 +49,8 @@ export default function Home(){
   </div></section>
   <section className="section" id="kontak"><div className="container">
    <div className="eyebrow">Hubungi Kami</div><h2>Siapkan perjalanan ibadah Anda.</h2>
-   <p className="muted">Hubungi Armina Reka Duren Sawit untuk informasi paket, jadwal keberangkatan, dan konsultasi perjalanan.</p>
-   <p className="muted">Informasi nomor telepon dan WhatsApp akan ditambahkan setelah dikonfirmasi.</p>
+   <p className="muted">Kunjungi kantor Armina Reka Duren Sawit untuk informasi paket, jadwal keberangkatan, dan konsultasi perjalanan.\nJl. Delima 3 Blok 9 RT 15/03 No. 187.</p>
+   <p className="muted">Alamat kantor: Jl. Delima 3 Blok 9 RT 15/03 No. 187.</p>
   </div></section>
   <footer className="footer"><div className="container">© {new Date().getFullYear()} Armina Reka · Duren Sawit, Jakarta Timur</div></footer>
  </>;
