@@ -52,6 +52,10 @@ export default function Home(){
    <p className="muted">Kunjungi kantor Armina Reka Duren Sawit untuk informasi paket, jadwal keberangkatan, dan konsultasi perjalanan.\nJl. Delima 3 Blok 9 RT 15/03 No. 187.</p>
    <p className="muted">Alamat kantor: Jl. Delima 3 Blok 9 RT 15/03 No. 187.</p>
   </div></section>
+  <a className="whatsapp-float" href="https://wa.me/62821051970?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji" target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Umroh dan Haji melalui WhatsApp">
+   <span className="whatsapp-icon" aria-hidden="true">✆</span>
+   <span><b>Konsultasi WA</b><small>Chat kami di sini</small></span>
+  </a>
   <footer className="footer"><div className="container">© {new Date().getFullYear()} Armina Reka · Duren Sawit, Jakarta Timur</div></footer>
  </>;
 }
