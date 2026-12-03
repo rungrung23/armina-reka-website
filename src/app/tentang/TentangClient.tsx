@@ -6,7 +6,8 @@ import {supabase} from "@/lib/supabase";
 
 export default function TentangClient(){
  const [settings,setSettings]=useState<any>(null);
- useEffect(()=>{async function load(){if(!supabase)return;const {data}=await supabase.from("site_settings").select("*").eq("id",1).maybeSingle();if(data)setSettings(data)}void load()},[]);
+ const [ownerProfile,setOwnerProfile]=useState<{image_url:string;alt_text?:string|null}|null>(null);
+ useEffect(()=>{async function load(){if(!supabase)return;const [{data},{data:ownerPhoto}]=await Promise.all([supabase.from("site_settings").select("*").eq("id",1).maybeSingle(),supabase.from("gallery").select("image_url,alt_text").eq("published",true).eq("caption","Pemilik Kemitraan Arminareka Duren Sawit").order("created_at",{ascending:false}).limit(1).maybeSingle()]);if(data)setSettings(data);if(ownerPhoto)setOwnerProfile(ownerPhoto)}void load()},[]);
  return <>
   <div className="topbar"><div className="container">Haji & Umrah · Duren Sawit, Jakarta Timur</div></div>
   <header className="container nav">
@@ -23,6 +24,8 @@ export default function TentangClient(){
    <div><p className="muted">{settings?.about_full||settings?.about_short||"Arminareka Perdana merupakan Penyelenggara Perjalanan Ibadah Umrah (PPIU) dan Penyelenggara Ibadah Haji Khusus (PIHK) yang telah mendampingi jamaah Indonesia dengan pelayanan profesional, amanah, dan terpercaya."}</p>
    <p className="muted">Dalam presentasi perusahaan, Arminareka menyebut telah berpengalaman lebih dari 36 tahun, sejak tahun 1990.</p></div>
   </div></section>
+  <section className="section soft"><div className="container">
+  {ownerProfile&&<section className="section soft"><div className="container about-content owner-profile"><div><img src={ownerProfile.image_url} alt={ownerProfile.alt_text||"Pemilik Kemitraan Arminareka Duren Sawit"} className="owner-profile-image"/></div><div><div className="eyebrow">Kemitraan Duren Sawit</div><h2>Pemilik Kemitraan Arminareka Duren Sawit</h2><p className="muted">Mendampingi masyarakat Duren Sawit dalam mendapatkan informasi dan layanan perjalanan ibadah Umroh dan Haji bersama Arminareka.</p></div></div></section>}
   <section className="section soft"><div className="container">
    <div className="eyebrow">Arminareka dalam Angka</div><h2>Kepercayaan yang terus bertumbuh.</h2>
    <p className="muted">Angka berikut ditampilkan dalam presentasi perusahaan untuk periode 2022–2026.</p>
