@@ -1,5 +1,21 @@
 -- Armina Reka: add three 2027 Haji & Umrah packages
 -- Run once in Supabase SQL Editor.
+-- Safely upgrade an existing packages table without deleting existing records.
+alter table public.packages
+  add column if not exists category text not null default 'Umrah',
+  add column if not exists departure_date text,
+  add column if not exists duration text,
+  add column if not exists price text,
+  add column if not exists airline text,
+  add column if not exists description text,
+  add column if not exists facilities text,
+  add column if not exists hotel text,
+  add column if not exists itinerary text,
+  add column if not exists requirements text,
+  add column if not exists poster_url text,
+  add column if not exists published boolean not null default true,
+  add column if not exists created_at timestamptz not null default now();
+
 -- Upload each original poster through /admin after these records exist.
 insert into public.packages
 (name,slug,category,departure_date,duration,price,airline,description,facilities,hotel,itinerary,requirements,poster_url,published)
