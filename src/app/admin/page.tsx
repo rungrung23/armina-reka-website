@@ -1,4 +1,5 @@
 "use client";
+import "./admin.css";
 import Link from "next/link";
 import {useEffect,useMemo,useState,FormEvent} from "react";
 import {supabase,TravelPackage} from "@/lib/supabase";
