@@ -1,5 +1,7 @@
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
+import {useEffect,useState} from "react";
+import {supabase} from "@/lib/supabase";
 
 export const metadata = {
  title: "Tentang Perusahaan | Armina Reka Duren Sawit",
@@ -7,6 +9,8 @@ export const metadata = {
 };
 
 export default function TentangPage(){
+ const [settings,setSettings]=useState<any>(null);
+ useEffect(()=>{async function load(){if(!supabase)return;const {data}=await supabase.from("site_settings").select("*").eq("id",1).maybeSingle();if(data)setSettings(data)}void load()},[]);
  return <>
   <div className="topbar"><div className="container">Haji & Umrah · Duren Sawit, Jakarta Timur</div></div>
   <header className="container nav">
@@ -19,8 +23,8 @@ export default function TentangPage(){
    <p>Wujudkan impian suci menuju Baitullah bersama Arminareka Perdana.</p>
   </div></section>
   <section className="section"><div className="container about-content">
-   <div><div className="eyebrow">Profil Perusahaan</div><h2>Arminareka Perdana</h2></div>
-   <div><p className="muted">Arminareka Perdana merupakan Penyelenggara Perjalanan Ibadah Umrah (PPIU) dan Penyelenggara Ibadah Haji Khusus (PIHK) yang telah mendampingi ribuan jamaah Indonesia dengan pelayanan profesional, amanah, dan terpercaya.</p>
+   <div><div className="eyebrow">Profil Perusahaan</div><h2>{settings?.company_name||"Arminareka Perdana"}</h2></div>
+   <div><p className="muted">{settings?.about_full||settings?.about_short||"Arminareka Perdana merupakan Penyelenggara Perjalanan Ibadah Umrah (PPIU) dan Penyelenggara Ibadah Haji Khusus (PIHK) yang telah mendampingi jamaah Indonesia dengan pelayanan profesional, amanah, dan terpercaya."}</p>
    <p className="muted">Dalam presentasi perusahaan, Arminareka menyebut telah berpengalaman lebih dari 36 tahun, sejak tahun 1990.</p></div>
   </div></section>
   <section className="section soft"><div className="container">
@@ -64,8 +68,8 @@ export default function TentangPage(){
   </div></section>
   <section className="section soft"><div className="container about-cta">
    <h2>Ingin mengetahui program Umroh dan Haji?</h2><p className="muted">Hubungi tim Armina Reka Duren Sawit untuk konsultasi informasi paket dan persiapan perjalanan.</p>
-   <a className="btn gold" href="https://wa.me/62821051970?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji" target="_blank" rel="noopener noreferrer">Konsultasi melalui WhatsApp</a>
-   <p className="muted">Kantor: Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur.</p>
+   <a className="btn gold" href={"https://wa.me/"+(settings?.whatsapp||"08211051970").replace(/\\D/g,"")+"?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji"} target="_blank" rel="noopener noreferrer">Konsultasi melalui WhatsApp</a>
+   <p className="muted">Kantor: {settings?.address||"Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur"}.</p>
    <Link href="/" className="btn outline">Kembali ke Beranda</Link>
   </div></section>
   <a className="whatsapp-float" href="https://wa.me/62821051970?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji" target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Umroh dan Haji melalui WhatsApp"><span className="whatsapp-icon" aria-hidden="true">✆</span><span><b>Konsultasi WA</b><small>Chat kami di sini</small></span></a>
