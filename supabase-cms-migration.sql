@@ -25,6 +25,20 @@ create table if not exists public.site_settings (
  tiktok text not null default '',
  updated_at timestamptz not null default now()
 );
+-- Backfill columns when site_settings already existed before this CMS migration.
+-- CREATE TABLE IF NOT EXISTS does not add missing columns to an existing table.
+alter table public.site_settings
+ add column if not exists company_name text not null default 'Armina Reka',
+ add column if not exists tagline text not null default 'Sahabat perjalanan ibadah Anda',
+ add column if not exists about_short text not null default '',
+ add column if not exists about_full text not null default '',
+ add column if not exists address text not null default 'Jl. Delima 3 Blok 9 RT 15/03 No. 187, Duren Sawit, Jakarta Timur',
+ add column if not exists whatsapp text not null default '08211051970',
+ add column if not exists facebook text not null default '',
+ add column if not exists instagram text not null default '',
+ add column if not exists tiktok text not null default '',
+ add column if not exists updated_at timestamptz not null default now();
+
 insert into public.site_settings (id) values (1) on conflict (id) do nothing;
 create table if not exists public.gallery (
  id uuid primary key default gen_random_uuid(),
