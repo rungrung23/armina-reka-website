@@ -14,7 +14,7 @@ export default function Home(){
    <Link href="/" className="brand"><BrandLogo className="brand-logo"/></Link>
    <nav className="navlinks">
     <a href="#home">Home</a>
-    <a href="#tentang">Tentang Perusahaan</a>
+    <Link href="/tentang">Tentang Perusahaan</Link>
     <a href="#paket">Paket Umroh & Haji</a>
     <a href="#artikel">Artikel</a>
     <a href="#kontak">Kontak</a>
@@ -26,14 +26,11 @@ export default function Home(){
    <p>Temukan pilihan paket Haji dan Umrah bersama Armina Reka Duren Sawit. Informasi perjalanan yang jelas untuk membantu persiapan ibadah Anda.</p>
    <a className="btn gold" href="#paket">Lihat Paket Perjalanan</a>
   </div></section>
-  <section className="section soft" id="tentang"><div className="container">
-   <div className="eyebrow">Tentang Perusahaan</div><h2>Mendampingi perjalanan ibadah Anda.</h2>
-   <p className="muted">Armina Reka Duren Sawit hadir untuk membantu calon jamaah mendapatkan informasi perjalanan Haji dan Umrah secara jelas, mulai dari pilihan program hingga persiapan keberangkatan.</p>
-   <div className="featuregrid">
-    <div className="feature"><b>Informasi transparan</b><p className="muted">Detail program dan fasilitas disampaikan dengan jelas.</p></div>
-    <div className="feature"><b>Layanan Duren Sawit</b><p className="muted">Layanan informasi perjalanan dari Jakarta Timur.</p></div>
-    <div className="feature"><b>Pilihan jadwal</b><p className="muted">Temukan program sesuai rencana perjalanan Anda.</p></div>
-   </div>
+  <section className="section soft" id="tentang"><div className="container about-preview">
+   <div className="eyebrow">Tentang Perusahaan</div><h2>Lebih dari 36 tahun mendampingi perjalanan menuju Baitullah.</h2>
+   <p className="muted">Arminareka Perdana merupakan Penyelenggara Perjalanan Ibadah Umrah (PPIU) dan Penyelenggara Ibadah Haji Khusus (PIHK). Berbekal pengalaman sejak 1990, perusahaan menghadirkan pendampingan ibadah dengan layanan profesional, amanah, dan terpercaya.</p>
+   <div className="about-highlights"><div><strong>36+ tahun</strong><span>pengalaman sejak 1990</span></div><div><strong>127.000+</strong><span>jamaah telah memilih Arminareka</span></div><div><strong>PPIU & PIHK</strong><span>izin yang dicantumkan dalam profil perusahaan</span></div></div>
+   <Link className="btn outline" href="/tentang">Selengkapnya tentang perusahaan</Link>
   </div></section>
   <section className="section" id="paket"><div className="container">
    <div className="eyebrow">Pilihan Perjalanan</div><h2>Paket Umroh & Haji</h2>
