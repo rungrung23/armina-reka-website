@@ -4,7 +4,7 @@ insert into public.packages
 (name,slug,category,departure_date,duration,price,airline,description,facilities,hotel,itinerary,requirements,poster_url,published)
 values
 (
- 'Haji Plus 2027','haji-plus-2027','Haji','2027','Program Haji Plus 2027','Mulai USD 17.000','',
+ 'Haji Plus 2027','haji-plus-2027','Haji','2027','Sesuai jadwal Haji 2027','Mulai USD 17.000','',
  'Program Haji Plus 2027 dengan pilihan kamar Quad, Triple, Double, dan Double Plus. Harga mengikuti tipe kamar dan fasilitas hotel.',
  'Pilihan kamar: Quad (4 orang), Triple (3 orang), Double (2 orang), dan Double Plus. Hotel Makkah, Madinah, dan Mina tersedia sesuai tipe paket.',
  'Hotel Makkah, Madinah & Mina (sesuai tipe paket)',
