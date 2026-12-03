@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
+import SiteNavigation from "@/components/SiteNavigation";
 import {useEffect,useState} from "react";
 import {supabase} from "@/lib/supabase";
 
@@ -10,10 +11,7 @@ export default function TentangClient(){
  useEffect(()=>{async function load(){if(!supabase)return;const [{data},{data:ownerPhoto}]=await Promise.all([supabase.from("site_settings").select("*").eq("id",1).maybeSingle(),supabase.from("gallery").select("image_url,alt_text").eq("published",true).ilike("caption","Pemilik%").order("created_at",{ascending:false}).limit(1).maybeSingle()]);if(data)setSettings(data);if(ownerPhoto)setOwnerProfile(ownerPhoto)}void load()},[]);
  return <>
   <div className="topbar"><div className="container">Haji & Umrah · Duren Sawit, Jakarta Timur</div></div>
-  <header className="container nav">
-   <Link href="/" className="brand"><BrandLogo className="brand-logo"/></Link>
-   <nav className="navlinks"><Link href="/">Home</Link><Link href="/#paket">Paket Umroh & Haji</Link><Link href="/#artikel">Artikel</Link><Link href="/#kontak">Kontak</Link></nav>
-  </header>
+  <SiteNavigation/>
   <section className="about-hero"><div className="container">
    <div className="eyebrow">Tentang Kami</div>
    <h1>Setiap langkah menuju Baitullah adalah perjalanan yang dipilih Allah.</h1>
