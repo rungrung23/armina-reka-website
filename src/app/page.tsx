@@ -7,7 +7,9 @@ import BrandLogo from "@/components/BrandLogo";
 export default function Home(){
  const [items,setItems]=useState<TravelPackage[]>([]);
  const [loading,setLoading]=useState(true);
- useEffect(()=>{async function run(){if(!supabase){setLoading(false);return}const {data}=await supabase.from("packages").select("*").eq("published",true).order("created_at",{ascending:false});setItems((data||[]) as TravelPackage[]);setLoading(false)}run()},[]);
+ const [siteSettings,setSiteSettings]=useState<{company_name?:string;about_short?:string;address?:string;whatsapp?:string}>({});
+ const [cmsArticles,setCmsArticles]=useState<any[]>([]);
+ useEffect(()=>{async function run(){if(!supabase){setLoading(false);return}const [packagesResult,settingsResult,articlesResult]=await Promise.all([supabase.from("packages").select("*").eq("published",true).order("created_at",{ascending:false}),supabase.from("site_settings").select("company_name,about_short,address,whatsapp").eq("id",1).maybeSingle(),supabase.from("articles").select("slug,category,title,excerpt,image_url").eq("published",true).order("created_at",{ascending:false})]);setItems((packagesResult.data||[]) as TravelPackage[]);if(settingsResult.data)setSiteSettings(settingsResult.data);setCmsArticles(articlesResult.data||[]);setLoading(false)}void run()},[]);
  return <>
   <div className="topbar"><div className="container">Haji & Umrah · Duren Sawit, Jakarta Timur</div></div>
   <header className="container nav">
