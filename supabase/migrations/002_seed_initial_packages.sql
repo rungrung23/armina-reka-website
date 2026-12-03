@@ -1,4 +1,4 @@
--- Armina Reka: initial package catalogue seed
+-- Arminareka: initial package catalogue seed
 -- Run this once in Supabase SQL Editor after applying 001_initial_schema.sql.
 insert into public.packages
 (name,slug,category,departure_date,duration,price,airline,description,facilities,hotel,itinerary,requirements,poster_url,published)
