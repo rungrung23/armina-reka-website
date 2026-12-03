@@ -7,7 +7,7 @@ import {supabase} from "@/lib/supabase";
 export default function TentangClient(){
  const [settings,setSettings]=useState<any>(null);
  const [ownerProfile,setOwnerProfile]=useState<{image_url:string;alt_text?:string|null}|null>(null);
- useEffect(()=>{async function load(){if(!supabase)return;const [{data},{data:ownerPhoto}]=await Promise.all([supabase.from("site_settings").select("*").eq("id",1).maybeSingle(),supabase.from("gallery").select("image_url,alt_text").eq("published",true).eq("caption","Pemilik Kemitraan Arminareka Duren Sawit").order("created_at",{ascending:false}).limit(1).maybeSingle()]);if(data)setSettings(data);if(ownerPhoto)setOwnerProfile(ownerPhoto)}void load()},[]);
+ useEffect(()=>{async function load(){if(!supabase)return;const [{data},{data:ownerPhoto}]=await Promise.all([supabase.from("site_settings").select("*").eq("id",1).maybeSingle(),supabase.from("gallery").select("image_url,alt_text").eq("published",true).ilike("caption","Pemilik%").order("created_at",{ascending:false}).limit(1).maybeSingle()]);if(data)setSettings(data);if(ownerPhoto)setOwnerProfile(ownerPhoto)}void load()},[]);
  return <>
   <div className="topbar"><div className="container">Haji & Umrah · Duren Sawit, Jakarta Timur</div></div>
   <header className="container nav">
