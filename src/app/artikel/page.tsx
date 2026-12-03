@@ -2,11 +2,12 @@
 import Link from "next/link";
 import {useEffect,useState} from "react";
 import BrandLogo from "@/components/BrandLogo";
+import SiteNavigation from "@/components/SiteNavigation";
 import {supabase} from "@/lib/supabase";
 type Row={id:string;slug:string;category:string;title:string;excerpt:string;image_url:string|null;published:boolean};
 export default function ArtikelPage(){const [rows,setRows]=useState<Row[]>([]);const [loading,setLoading]=useState(true);useEffect(()=>{async function load(){if(!supabase){setLoading(false);return}const {data,error}=await supabase.from("articles").select("id,slug,category,title,excerpt,image_url,published").eq("published",true).order("created_at",{ascending:false});if(!error)setRows((data||[]) as Row[]);setLoading(false)}void load()},[]);return <>
 <div className="topbar"><div className="container">Haji & Umrah · Duren Sawit, Jakarta Timur</div></div>
-<header className="container nav"><Link href="/" className="brand"><BrandLogo className="brand-logo"/></Link><nav className="navlinks"><Link href="/">Home</Link><Link href="/tentang">Tentang Perusahaan</Link><Link href="/#paket">Paket Umroh & Haji</Link><Link href="/#kontak">Kontak</Link></nav></header>
+<SiteNavigation/>
 <section className="about-hero"><div className="container"><div className="eyebrow">Wawasan & Informasi</div><h1>Artikel & Panduan Umroh dan Haji</h1><p>Informasi untuk menemani persiapan perjalanan ibadah Anda.</p></div></section>
 <section className="section"><div className="container">{loading?<p className="empty">Memuat artikel...</p>:rows.length?<div className="article-grid">{rows.map(a=><article className="article-card" key={a.id}><Link href={"/artikel/"+a.slug}>{a.image_url&&<img src={a.image_url} alt={a.title}/>}<div className="article-body"><span className="article-category">{a.category}</span><h3>{a.title}</h3><p className="muted">{a.excerpt}</p><span className="article-read">Baca artikel →</span></div></Link></article>)}</div>:<p className="empty">Belum ada artikel yang dipublikasikan.</p>}</div></section>
 <a className="whatsapp-float" href="https://wa.me/62821051970?text=Saya%20mau%20konsultasi%20Umroh%20%26%20Haji" target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Umroh dan Haji melalui WhatsApp"><span className="whatsapp-icon" aria-hidden="true">✆</span><span><b>Konsultasi WA</b><small>Chat kami di sini</small></span></a>
