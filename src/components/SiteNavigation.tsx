@@ -5,7 +5,7 @@ import BrandLogo from "@/components/BrandLogo";
 
 export default function SiteNavigation(){
  const [open,setOpen]=useState(false);
- const links=[{label:"Home",href:"/"},{label:"Tentang Perusahaan",href:"/tentang"},{label:"Paket Umroh & Haji",href:"/#paket"},{label:"Artikel",href:"/artikel"},{label:"Kontak",href:"/#kontak"}];
+ const links=[{label:"Home",href:"/"},{label:"Tentang Perusahaan",href:"/tentang"},{label:"Paket Umroh & Haji",href:"/#paket"},{label:"Artikel",href:"/artikel"},{label:"Galeri",href:"/galeri"},{label:"Kontak",href:"/#kontak"}];
  return <header className="container nav site-nav">
   <Link href="/" className="brand" onClick={()=>setOpen(false)}><BrandLogo className="brand-logo"/></Link>
   <nav className="navlinks desktop-nav" aria-label="Navigasi utama">{links.map(link=><Link key={link.label} href={link.href}>{link.label}</Link>)}</nav>
