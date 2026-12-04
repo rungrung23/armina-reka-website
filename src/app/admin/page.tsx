@@ -19,7 +19,8 @@ export default function Admin(){
  const [packages,setPackages]=useState<TravelPackage[]>([]),[articles,setArticles]=useState<Article[]>([]),[gallery,setGallery]=useState<Gallery[]>([]),[settings,setSettings]=useState<Settings>(blankSettings);
  const [packageDraft,setPackageDraft]=useState<any>(blankPackage),[editingPackage,setEditingPackage]=useState<string|null>(null);
  const [articleDraft,setArticleDraft]=useState<any>(blankArticle),[editingArticle,setEditingArticle]=useState<string|null>(null);
- const [galleryCaption,setGalleryCaption]=useState("");\n const [youtubeFile,setYoutubeFile]=useState<File|null>(null),[youtubeTitle,setYoutubeTitle]=useState(""),[youtubeDescription,setYoutubeDescription]=useState(""),[youtubePrivacy,setYoutubePrivacy]=useState("unlisted"),[youtubeProgress,setYoutubeProgress]=useState(0);
+ const [galleryCaption,setGalleryCaption]=useState("");
+ const [youtubeFile,setYoutubeFile]=useState<File|null>(null),[youtubeTitle,setYoutubeTitle]=useState(""),[youtubeDescription,setYoutubeDescription]=useState(""),[youtubePrivacy,setYoutubePrivacy]=useState("unlisted"),[youtubeProgress,setYoutubeProgress]=useState(0);
  const [mobileNav,setMobileNav]=useState(false);
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setSession(data.session));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
  useEffect(()=>{if(session)void loadAll()},[session]);
