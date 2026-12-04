@@ -43,7 +43,6 @@ export async function POST(request: NextRequest) {
       headers: {
         Authorization: `Bearer ${tokenData.access_token}`,
         "Content-Type": contentType,
-        "Content-Length": String(bytes.byteLength),
         "Content-Range": contentRange
       },
       body: bytes
