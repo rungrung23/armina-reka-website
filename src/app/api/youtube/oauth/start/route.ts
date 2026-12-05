@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
       client_id: clientId,
       redirect_uri: callback,
       response_type: "code",
-      scope: "https://www.googleapis.com/auth/youtube.upload",
+      scope: "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly",
       access_type: "offline",
       prompt: "consent",
       include_granted_scopes: "true",
