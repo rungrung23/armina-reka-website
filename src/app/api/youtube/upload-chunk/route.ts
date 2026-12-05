@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
     });
     const text = await response.text();
     let video: any = null;
-    if (response.status === 201) {
+    if (response.status === 200 || response.status === 201) {
       try { video = JSON.parse(text); } catch { return NextResponse.json({ error: "YouTube mengembalikan respons yang tidak dapat dibaca." }, { status: 502 }); }
       return NextResponse.json({ done: true, video });
     }
