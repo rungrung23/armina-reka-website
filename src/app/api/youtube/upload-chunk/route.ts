@@ -3,6 +3,20 @@ import { createClient } from "@supabase/supabase-js";
 
 export const runtime = "nodejs";
 
+function youtubeErrorMessage(raw: string) {
+  try {
+    const parsed = JSON.parse(raw);
+    const apiError = parsed.error || parsed;
+    const reason = apiError.errors?.[0]?.reason || apiError.reason;
+    if (reason === "uploadLimitExceeded") {
+      return "Batas upload harian channel YouTube sudah tercapai. Ini batas dari YouTube, bukan error website atau kuota Google Cloud. Coba upload kembali setelah 24 jam. Jika sering terjadi, verifikasi channel di YouTube Studio.";
+    }
+    return apiError.errors?.[0]?.message || apiError.message || raw;
+  } catch {
+    return raw;
+  }
+}
+
 export async function POST(request: NextRequest) {
   try {
     const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
@@ -47,14 +61,14 @@ export async function POST(request: NextRequest) {
       },
       body: bytes
     });
-    const text = await response.text();
+    const responseText = await response.text();
     let video: any = null;
     if (response.status === 200 || response.status === 201) {
-      try { video = JSON.parse(text); } catch { return NextResponse.json({ error: "YouTube mengembalikan respons yang tidak dapat dibaca." }, { status: 502 }); }
+      try { video = JSON.parse(responseText); } catch { return NextResponse.json({ error: "YouTube mengembalikan respons yang tidak dapat dibaca." }, { status: 502 }); }
       return NextResponse.json({ done: true, video });
     }
     if (response.status === 308) return NextResponse.json({ done: false });
-    return NextResponse.json({ error: text || `Upload YouTube gagal (HTTP ${response.status}).` }, { status: 502 });
+    return NextResponse.json({ error: youtubeErrorMessage(responseText) }, { status: response.status === 400 ? 400 : 502 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message || "Upload video gagal." }, { status: 500 });
   }
