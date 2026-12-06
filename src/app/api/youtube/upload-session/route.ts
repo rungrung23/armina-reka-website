@@ -31,6 +31,20 @@ async function getYoutubeAccessToken() {
   return data.access_token as string;
 }
 
+function youtubeErrorMessage(raw: string) {
+  try {
+    const parsed = JSON.parse(raw);
+    const apiError = parsed.error || parsed;
+    const reason = apiError.errors?.[0]?.reason || apiError.reason;
+    if (reason === "uploadLimitExceeded") {
+      return "Batas upload harian channel YouTube sudah tercapai. Ini batas dari YouTube, bukan error website atau kuota Google Cloud. Coba upload kembali setelah 24 jam. Jika sering terjadi, verifikasi channel di YouTube Studio.";
+    }
+    return apiError.errors?.[0]?.message || apiError.message || raw;
+  } catch {
+    return raw;
+  }
+}
+
 export async function POST(request: NextRequest) {
   try {
     await authorize(request);
@@ -59,7 +73,7 @@ export async function POST(request: NextRequest) {
     const uploadUrl = response.headers.get("location");
     if (!response.ok || !uploadUrl) {
       const detail = await response.text();
-      return NextResponse.json({ error: detail || "YouTube gagal membuat sesi upload." }, { status: 502 });
+      return NextResponse.json({ error: youtubeErrorMessage(detail) }, { status: response.status === 400 ? 400 : 502 });
     }
     return NextResponse.json({ uploadUrl });
   } catch (error: any) {
