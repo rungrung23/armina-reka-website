@@ -22,3 +22,5 @@
 
 /* Gallery media layout */
 .gallery-video{position:relative;width:100%;aspect-ratio:16/9;background:#102e23}.gallery-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.gallery-grid .article-card{overflow:hidden}.admin-upload-progress{display:flex;align-items:center;gap:12px;margin:12px 0;color:#315744;font-size:12px}.admin-upload-progress progress{flex:1;height:9px;accent-color:#174c3a}.admin-gallery-item>small{display:block;padding:6px 10px;color:#8a6c34;font-size:9px;font-weight:800;letter-spacing:.08em}
+
+.gallery-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.admin-gallery-item video{display:block;width:100%;height:155px;object-fit:cover;background:#102e23}.admin-upload-note{font-size:11px;margin:4px 0 14px}
